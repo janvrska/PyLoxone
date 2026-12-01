@@ -99,6 +99,11 @@ If your control is missing or only partly supported, please open a [feature requ
 | `CentralAlarm`, `CentralAudioZone`, `CentralPresence` | `sensor`, `button` | 🟡 Partial | The sensor lists the members; `CentralPresence` has no buttons. Commands not verified on hardware. |
 | `EnergyManager`, `EnergyManager2` | `sensor`, `switch` / `select`, `number`, `button` | 🟡 Partial | Commands not verified on hardware. |
 | `EnergyFlowMonitor` | `sensor` | 🟡 Partial | Read-only. |
+| `Sequential` | `select` | 🟡 Partial | Commands not verified on hardware. |
+| `StatusMonitor` | `sensor` | ✅ Supported | Read-only. |
+| `MailBox` | `binary_sensor`, `sensor`, `button`, `number` | 🟡 Partial | Commands not verified on hardware. |
+| `UpDownDigital`, `LeftRightDigital` | `button` | 🟡 Partial | Commands not verified on hardware. |
+| `UpDownAnalog`, `LeftRightAnalog` | `number` | 🟡 Partial | Commands not verified on hardware. |
 
 !!! tip "Unsupported control?"
     You can still send commands to any control with the websocket direct command service. See [Advanced usage](advanced.md).

@@ -155,6 +155,7 @@ from . import central  # noqa: E402, F401
 from . import daytimer  # noqa: E402, F401
 from . import energy  # noqa: E402, F401
 from . import info  # noqa: E402, F401
+from . import misc  # noqa: E402, F401
 from . import timers  # noqa: E402, F401
 
 # What ``reset_registrations`` goes back to.

@@ -88,6 +88,11 @@ These types live in the `controls/` package, one module per group.
 | `CentralAlarm`, `CentralAudioZone`, `CentralPresence` | `controls/central.py` → `sensor`, `button` | partial | Commands not verified on hardware |
 | `EnergyManager`, `EnergyManager2` | `controls/energy.py` → `sensor`, `switch` / `select`, `number`, `button` | partial | `switch` only for `EnergyManager`, `select` and `number` only for `EnergyManager2`. Commands not verified on hardware |
 | `EnergyFlowMonitor` | `controls/energy.py` → `sensor` | partial | Root nodes only |
+| `Sequential` | `controls/misc.py` → `select` | partial | Commands not verified on hardware |
+| `StatusMonitor` | `controls/misc.py` → `sensor` | implemented |  |
+| `MailBox` | `controls/misc.py` → `binary_sensor`, `sensor`, `button`, `number` | partial | Commands not verified on hardware |
+| `UpDownDigital`, `LeftRightDigital` | `controls/misc.py` → `button` | partial | Commands not verified on hardware |
+| `UpDownAnalog`, `LeftRightAnalog` | `controls/misc.py` → `number` | partial | Commands not verified on hardware |
 
 ## Not implemented
 
