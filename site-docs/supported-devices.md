@@ -16,8 +16,7 @@ If your control is missing or only partly supported, please open a [feature requ
 |---|---|---|---|
 | `LightControllerV2` | `light`, `switch` | 🟡 Partial | Moods are exposed as light effects, plus master brightness. Sub-controls (dimmers, color pickers, switches) are created but **disabled by default**. Favorite and additional moods are not used. |
 | `Dimmer`, `EIBDimmer` | `light` | ✅ Supported | |
-| `ColorPickerV2` | `light` | 🟡 Partial | HSV and color temperature work as a sub-control. Sequences and favorites are missing. The old `ColorPicker` is not supported. |
-| `LightController` (V1) | – | ❌ Not supported | |
+| `ColorPickerV2` | `light` | 🟡 Partial | HSV and color temperature work as a sub-control. Sequences and favorites are missing. |
 
 ## Blinds, windows and gates
 
@@ -106,6 +105,8 @@ If your control is missing or only partly supported, please open a [feature requ
 | `UpDownAnalog`, `LeftRightAnalog` | `number` | 🟡 Partial | Commands not verified on hardware. |
 | `Remote` | `remote` | 🟡 Partial | Modes are activities, buttons go through `remote.send_command`. Commands not verified on hardware. |
 | `SteakThermo` | `sensor`, `binary_sensor`, `number`, `switch`, `button`, `select` | 🟡 Partial | Commands not verified on hardware. |
+| `LightController` (V1) | `light`, `button` | 🟡 Partial | Scenes are light effects; includes its sub-controls (also the old `ColorPicker`). Commands not verified on hardware. |
+| `LightsceneRGB` | `light` | 🟡 Partial | Scenes are light effects; the color is read-only. |
 
 !!! tip "Unsupported control?"
     You can still send commands to any control with the websocket direct command service. See [Advanced usage](advanced.md).

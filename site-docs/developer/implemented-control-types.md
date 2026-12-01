@@ -10,8 +10,7 @@ Status: **implemented** = covers the Structure File spec, **partial** = works, w
 |---|---|---|---|
 | `LightControllerV2` | `light.py`, `switch.py` | partial | Moods as effects, master brightness, on/off from moods and master value. `favoriteMoods` / `additionalMoods` unused; mood-maintenance commands missing |
 | `Dimmer`, `EIBDimmer` | `light.py` | implemented | Cosmetic only: no min/max/step attributes |
-| `ColorPickerV2` (also `ColorPicker`) | `light.py` (sub-control) | partial | HSV and color temperature work. Sequences and favorites missing; V1 `ColorPicker` unsupported |
-| `LightController` | – | missing | |
+| `ColorPickerV2` | `light.py` (sub-control) | partial | HSV and color temperature work. Sequences and favorites missing |
 
 ## Blinds, windows, gates
 
@@ -95,10 +94,12 @@ These types live in the `controls/` package, one module per group.
 | `UpDownAnalog`, `LeftRightAnalog` | `controls/misc.py` → `number` | partial | Commands not verified on hardware |
 | `Remote` | `controls/remote.py` → `remote` | partial | Commands not verified on hardware |
 | `SteakThermo` | `controls/steak_thermo.py` → `sensor`, `binary_sensor`, `number`, `switch`, `button`, `select` | partial | Commands not verified on hardware |
+| `LightController` (V1) | `controls/lights_v1.py` → `light`, `button` | partial | Commands not verified on hardware |
+| `LightsceneRGB` | `controls/lights_v1.py` → `light` | partial | Commands not verified on hardware |
 
 ## Not implemented
 
-`AlarmChain`, `LightController`.
+`AlarmChain`.
 
 ## Sources
 

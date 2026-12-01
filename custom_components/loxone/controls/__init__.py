@@ -155,6 +155,7 @@ from . import central  # noqa: E402, F401
 from . import daytimer  # noqa: E402, F401
 from . import energy  # noqa: E402, F401
 from . import info  # noqa: E402, F401
+from . import lights_v1  # noqa: E402, F401
 from . import misc  # noqa: E402, F401
 from . import remote  # noqa: E402, F401
 from . import steak_thermo  # noqa: E402, F401
