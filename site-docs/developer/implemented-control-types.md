@@ -94,6 +94,7 @@ These types live in the `controls/` package, one module per group.
 | `UpDownDigital`, `LeftRightDigital` | `controls/misc.py` → `button` | partial | Commands not verified on hardware |
 | `UpDownAnalog`, `LeftRightAnalog` | `controls/misc.py` → `number` | partial | Commands not verified on hardware |
 | `Remote` | `controls/remote.py` → `remote` | partial | Commands not verified on hardware |
+| `SteakThermo` | `controls/steak_thermo.py` → `sensor`, `binary_sensor`, `number`, `switch`, `button`, `select` | partial | Commands not verified on hardware |
 
 ## Not implemented
 

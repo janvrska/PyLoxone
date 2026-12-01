@@ -105,6 +105,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `UpDownDigital`, `LeftRightDigital` | `button` | 🟡 Partial | Commands not verified on hardware. |
 | `UpDownAnalog`, `LeftRightAnalog` | `number` | 🟡 Partial | Commands not verified on hardware. |
 | `Remote` | `remote` | 🟡 Partial | Modes are activities, buttons go through `remote.send_command`. Commands not verified on hardware. |
+| `SteakThermo` | `sensor`, `binary_sensor`, `number`, `switch`, `button`, `select` | 🟡 Partial | Commands not verified on hardware. |
 
 !!! tip "Unsupported control?"
     You can still send commands to any control with the websocket direct command service. See [Advanced usage](advanced.md).
