@@ -86,6 +86,8 @@ These types live in the `controls/` package, one module per group.
 | `AlarmClock` | `controls/alarm_clock.py` → `sensor`, `binary_sensor`, `button`, `number`, `select`, `switch` | partial | Commands not verified on hardware |
 | `CentralJalousie`, `CentralGate`, `CentralWindow` | `controls/central.py` → `cover`, `button` | partial | Commands not verified on hardware |
 | `CentralAlarm`, `CentralAudioZone`, `CentralPresence` | `controls/central.py` → `sensor`, `button` | partial | Commands not verified on hardware |
+| `EnergyManager`, `EnergyManager2` | `controls/energy.py` → `sensor`, `switch` / `select`, `number`, `button` | partial | `switch` only for `EnergyManager`, `select` and `number` only for `EnergyManager2`. Commands not verified on hardware |
+| `EnergyFlowMonitor` | `controls/energy.py` → `sensor` | partial | Root nodes only |
 
 ## Not implemented
 
