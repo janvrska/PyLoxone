@@ -152,6 +152,7 @@ __all__ = [
 # no import runs in the event loop. One line per module.
 from . import central  # noqa: E402, F401
 from . import daytimer  # noqa: E402, F401
+from . import info  # noqa: E402, F401
 from . import timers  # noqa: E402, F401
 
 # What ``reset_registrations`` goes back to.

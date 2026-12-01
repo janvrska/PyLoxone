@@ -93,6 +93,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `Hourcounter` | `sensor`, `binary_sensor`, `button` | ✅ Supported | *Reset All* is disabled by default. |
 | `PulseAt` | `binary_sensor`, `sensor`, `number`, `button`, `time` | 🟡 Partial | The pulse type and the one-time pulse are read-only. Commands not verified on hardware. |
 | `Daytimer` | `sensor`, `button` | 🟡 Partial | Overrides are the services `loxone.daytimer_start_override` and `loxone.daytimer_stop_override`. The schedule is not shown. |
+| `Application`, `MsShortcut`, `SystemScheme` | `sensor` | ✅ Supported | Information from the structure file only; these types have no states. |
 
 !!! tip "Unsupported control?"
     You can still send commands to any control with the websocket direct command service. See [Advanced usage](advanced.md).

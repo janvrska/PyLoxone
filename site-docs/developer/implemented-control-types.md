@@ -82,6 +82,7 @@ These types live in the `controls/` package, one module per group.
 | `Hourcounter` | `controls/timers.py` → `sensor`, `binary_sensor`, `button` | implemented | `stateUnit` not used. Local times assume that the Miniserver and Home Assistant use the same time zone |
 | `PulseAt` | `controls/timers.py` → `binary_sensor`, `sensor`, `number`, `button`, `time` | partial | `setOneTimePulse` and `setType` missing. Commands not verified on hardware |
 | `Daytimer` | `controls/daytimer.py` → `sensor`, `button` | partial | `entriesAndDefaultValue`, `default` and `set` missing. Commands not verified on hardware |
+| `Application`, `MsShortcut`, `SystemScheme` | `controls/info.py` → `sensor` | implemented | No states or commands in the spec |
 
 ## Not implemented
 
