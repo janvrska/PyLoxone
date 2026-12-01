@@ -93,6 +93,7 @@ These types live in the `controls/` package, one module per group.
 | `MailBox` | `controls/misc.py` → `binary_sensor`, `sensor`, `button`, `number` | partial | Commands not verified on hardware |
 | `UpDownDigital`, `LeftRightDigital` | `controls/misc.py` → `button` | partial | Commands not verified on hardware |
 | `UpDownAnalog`, `LeftRightAnalog` | `controls/misc.py` → `number` | partial | Commands not verified on hardware |
+| `Remote` | `controls/remote.py` → `remote` | partial | Commands not verified on hardware |
 
 ## Not implemented
 
