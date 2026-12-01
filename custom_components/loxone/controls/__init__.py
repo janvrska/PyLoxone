@@ -113,6 +113,7 @@ __all__ = [
 # above, and Home Assistant imports this package in its import executor, so
 # no import runs in the event loop. One line per module.
 from . import central  # noqa: E402, F401
+from . import timers  # noqa: E402, F401
 
 # What ``reset_registrations`` goes back to.
 _BUILTIN_BUILDERS = {platform: list(builders) for platform, builders in _BUILDERS.items()}

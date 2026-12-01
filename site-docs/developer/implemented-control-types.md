@@ -79,6 +79,8 @@ These types live in the `controls/` package, one module per group.
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
 | `CentralLightController` | `controls/central.py` → `sensor`, `button` | partial | No states in the spec: no live value, the sensor counts the members. Commands not verified on hardware |
+| `Hourcounter` | `controls/timers.py` → `sensor`, `binary_sensor`, `button` | implemented | `stateUnit` not used. Local times assume that the Miniserver and Home Assistant use the same time zone |
+| `PulseAt` | `controls/timers.py` → `binary_sensor`, `sensor`, `number`, `button`, `time` | partial | `setOneTimePulse` and `setType` missing. Commands not verified on hardware |
 
 ## Not implemented
 

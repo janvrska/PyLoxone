@@ -90,6 +90,8 @@ If your control is missing or only partly supported, please open a [feature requ
 | Loxone control | Home Assistant | Status | Notes |
 |---|---|---|---|
 | `CentralLightController` | `sensor`, `button` | 🟡 Partial | The sensor shows the number of member controls and lists them; on and off are buttons. Commands not verified on hardware. |
+| `Hourcounter` | `sensor`, `binary_sensor`, `button` | ✅ Supported | *Reset All* is disabled by default. |
+| `PulseAt` | `binary_sensor`, `sensor`, `number`, `button`, `time` | 🟡 Partial | The pulse type and the one-time pulse are read-only. Commands not verified on hardware. |
 
 !!! tip "Unsupported control?"
     You can still send commands to any control with the websocket direct command service. See [Advanced usage](advanced.md).
