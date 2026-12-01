@@ -150,6 +150,7 @@ __all__ = [
 # Import the control modules here, at the end: they need ``register`` from
 # above, and Home Assistant imports this package in its import executor, so
 # no import runs in the event loop. One line per module.
+from . import alarm_clock  # noqa: E402, F401
 from . import central  # noqa: E402, F401
 from . import daytimer  # noqa: E402, F401
 from . import info  # noqa: E402, F401

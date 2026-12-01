@@ -76,7 +76,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Loxone control | Home Assistant | Status | Notes |
 |---|---|---|---|
 | Message Center / System Status | `sensor`, repairs | ✅ Supported | See [Message Center and repairs](message-center.md) and the [blueprints](blueprints.md). |
-| `AlarmChain`, `AlarmClock` | – | ❌ Not supported | |
+| `AlarmChain` | – | ❌ Not supported | |
 
 ## Energy
 
@@ -94,6 +94,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `PulseAt` | `binary_sensor`, `sensor`, `number`, `button`, `time` | 🟡 Partial | The pulse type and the one-time pulse are read-only. Commands not verified on hardware. |
 | `Daytimer` | `sensor`, `button` | 🟡 Partial | Overrides are the services `loxone.daytimer_start_override` and `loxone.daytimer_stop_override`. The schedule is not shown. |
 | `Application`, `MsShortcut`, `SystemScheme` | `sensor` | ✅ Supported | Information from the structure file only; these types have no states. |
+| `AlarmClock` | `sensor`, `binary_sensor`, `button`, `number`, `select`, `switch` | 🟡 Partial | Commands not verified on hardware. |
 
 !!! tip "Unsupported control?"
     You can still send commands to any control with the websocket direct command service. See [Advanced usage](advanced.md).

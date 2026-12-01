@@ -83,10 +83,11 @@ These types live in the `controls/` package, one module per group.
 | `PulseAt` | `controls/timers.py` → `binary_sensor`, `sensor`, `number`, `button`, `time` | partial | `setOneTimePulse` and `setType` missing. Commands not verified on hardware |
 | `Daytimer` | `controls/daytimer.py` → `sensor`, `button` | partial | `entriesAndDefaultValue`, `default` and `set` missing. Commands not verified on hardware |
 | `Application`, `MsShortcut`, `SystemScheme` | `controls/info.py` → `sensor` | implemented | No states or commands in the spec |
+| `AlarmClock` | `controls/alarm_clock.py` → `sensor`, `binary_sensor`, `button`, `number`, `select`, `switch` | partial | Commands not verified on hardware |
 
 ## Not implemented
 
-`AlarmChain`, `AlarmClock`, `LightController`.
+`AlarmChain`, `LightController`.
 
 ## Sources
 
