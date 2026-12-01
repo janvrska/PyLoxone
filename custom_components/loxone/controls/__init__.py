@@ -23,6 +23,7 @@ from dataclasses import dataclass
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_platform
 from homeassistant.helpers.entity import Entity
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
@@ -44,7 +45,18 @@ class SetupContext:
 Builder = Callable[[SetupContext, dict], list[Entity]]
 
 
+@dataclass(frozen=True)
+class EntityService:
+    """An entity service of one platform, limited by a feature flag."""
+
+    name: str
+    schema: dict
+    method: str
+    feature: int
+
+
 _BUILDERS: dict[str, list[tuple[frozenset[str], Builder]]] = {}
+_SERVICES: dict[str, list[EntityService]] = {}
 
 
 def register(platform: str, *control_types: str) -> Callable[[Builder], Builder]:
@@ -57,10 +69,19 @@ def register(platform: str, *control_types: str) -> Callable[[Builder], Builder]
     return decorator
 
 
+def register_service(platform: str, name: str, method: str, feature: int, schema: dict | None = None) -> None:
+    """Register an entity service; only entities advertising ``feature`` get it."""
+    services = _SERVICES.setdefault(str(platform), [])
+    if all(service.name != name for service in services):
+        services.append(EntityService(name, schema or {}, method, feature))
+
+
 def reset_registrations() -> None:
     """Drop everything registered after the import of this package (for tests)."""
     _BUILDERS.clear()
     _BUILDERS.update({platform: list(builders) for platform, builders in _BUILTIN_BUILDERS.items()})
+    _SERVICES.clear()
+    _SERVICES.update({platform: list(services) for platform, services in _BUILTIN_SERVICES.items()})
 
 
 def handled_types(platform: str | None = None) -> set[str]:
@@ -95,8 +116,24 @@ def async_setup_controls(
     loxconfig: dict,
     async_add_entities: AddEntitiesCallback,
 ) -> list[Entity]:
-    """Build the entities of ``platform`` from the registered builders."""
-    return build_entities(platform, SetupContext(hass, config_entry, loxconfig, async_add_entities))
+    """
+    Build the entities of ``platform`` and register its entity services.
+
+    Must run inside the platform's ``async_setup_entry``.
+    """
+    ctx = SetupContext(hass, config_entry, loxconfig, async_add_entities)
+    entities = build_entities(platform, ctx)
+    services = _SERVICES.get(str(platform), [])
+    if services:
+        try:
+            current = entity_platform.async_get_current_platform()
+        except RuntimeError:
+            # Called outside a platform setup (direct calls in tests).
+            _LOGGER.debug("No current %s platform; entity services not registered", platform)
+            return entities
+        for service in services:
+            current.async_register_entity_service(service.name, service.schema, service.method, [service.feature])
+    return entities
 
 
 __all__ = [
@@ -105,6 +142,7 @@ __all__ = [
     "build_entities",
     "handled_types",
     "register",
+    "register_service",
     "reset_registrations",
 ]
 
@@ -113,7 +151,9 @@ __all__ = [
 # above, and Home Assistant imports this package in its import executor, so
 # no import runs in the event loop. One line per module.
 from . import central  # noqa: E402, F401
+from . import daytimer  # noqa: E402, F401
 from . import timers  # noqa: E402, F401
 
 # What ``reset_registrations`` goes back to.
 _BUILTIN_BUILDERS = {platform: list(builders) for platform, builders in _BUILDERS.items()}
+_BUILTIN_SERVICES = {platform: list(services) for platform, services in _SERVICES.items()}
