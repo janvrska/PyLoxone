@@ -84,6 +84,8 @@ These types live in the `controls/` package, one module per group.
 | `Daytimer` | `controls/daytimer.py` → `sensor`, `button` | partial | `entriesAndDefaultValue`, `default` and `set` missing. Commands not verified on hardware |
 | `Application`, `MsShortcut`, `SystemScheme` | `controls/info.py` → `sensor` | implemented | No states or commands in the spec |
 | `AlarmClock` | `controls/alarm_clock.py` → `sensor`, `binary_sensor`, `button`, `number`, `select`, `switch` | partial | Commands not verified on hardware |
+| `CentralJalousie`, `CentralGate`, `CentralWindow` | `controls/central.py` → `cover`, `button` | partial | Commands not verified on hardware |
+| `CentralAlarm`, `CentralAudioZone`, `CentralPresence` | `controls/central.py` → `sensor`, `button` | partial | Commands not verified on hardware |
 
 ## Not implemented
 
