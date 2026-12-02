@@ -45,11 +45,18 @@ LIGHTSCENE = control(
     states=("activeScene", "color"),
     details={"sceneList": {"1": "Red", "2": "Blue", "5": "Green"}},
 )
+# A user scene named like the "All on" effect.
+LIGHTSCENE_ALL_ON = control(
+    "LightsceneRGB",
+    "Party Light",
+    states=("activeScene", "color"),
+    details={"sceneList": {"1": "Red", "4": "All on"}},
+)
 
 
 @pytest.fixture
 def loxapp3(loxapp3):
-    return structure_with(loxapp3, CONTROLLER, LIGHTSCENE)
+    return structure_with(loxapp3, CONTROLLER, LIGHTSCENE, LIGHTSCENE_ALL_ON)
 
 
 @pytest.fixture
@@ -193,6 +200,8 @@ async def test_lumitech_color_picker(hass, setup):
 
 async def test_lightscene_rgb(hass, setup):
     light = entity_id(hass, "light", LIGHTSCENE["uuidAction"])
+    # No scene seen yet: a plain turn-on falls back to "on".
+    await hass.services.async_call("light", "turn_on", {"entity_id": light}, blocking=True)
     setup.feed(state(LIGHTSCENE, "activeScene"), 2.0)
     setup.feed(state(LIGHTSCENE, "color"), "hsv(240,100,100)")
     await hass.async_block_till_done()
@@ -201,6 +210,7 @@ async def test_lightscene_rgb(hass, setup):
     assert current.attributes["effect"] == "Blue"
     assert current.attributes["scene_hs_color"] == (240.0, 100.0)
     assert current.attributes["scene_rgb_color"] == (0, 0, 255)
+    assert current.attributes["scene_rgb_hex"] == "#0000ff"
     assert current.attributes["effect_list"] == ["Red", "Blue", "Green", "All on"]
 
     # Scene numbers come from the sceneList keys, gaps included.
@@ -218,13 +228,36 @@ async def test_lightscene_rgb(hass, setup):
     await hass.async_block_till_done()
     assert hass.states.get(light).state == STATE_OFF
 
-    for effect in ("Red", "Green", "All on"):
+    for effect in ("Red", "Green", "All on", "Unknown"):
         await hass.services.async_call("light", "turn_on", {"entity_id": light, "effect": effect}, blocking=True)
     await hass.services.async_call("light", "turn_off", {"entity_id": light}, blocking=True)
+    # A plain turn-on restores the last scene of the list (5), not "all on".
+    await hass.services.async_call("light", "turn_on", {"entity_id": light}, blocking=True)
     await hass.async_block_till_done()
     assert _commands(setup) == [
+        (LIGHTSCENE["uuidAction"], "on"),
         (LIGHTSCENE["uuidAction"], "1"),
         (LIGHTSCENE["uuidAction"], "5"),
         (LIGHTSCENE["uuidAction"], "on"),
         (LIGHTSCENE["uuidAction"], "off"),
+        (LIGHTSCENE["uuidAction"], "5"),
     ]
+
+
+async def test_lightscene_rgb_user_scene_named_all_on(hass, setup):
+    light = entity_id(hass, "light", LIGHTSCENE_ALL_ON["uuidAction"])
+    setup.feed(state(LIGHTSCENE_ALL_ON, "activeScene"), 4.0)
+    await hass.async_block_till_done()
+    current = hass.states.get(light)
+    assert current.attributes["effect_list"] == ["Red", "All on"]
+    assert current.attributes["effect"] == "All on"
+
+    # The block's own "on" (scene 9) is then no effect.
+    setup.feed(state(LIGHTSCENE_ALL_ON, "activeScene"), 9.0)
+    await hass.async_block_till_done()
+    assert hass.states.get(light).state == STATE_ON
+    assert hass.states.get(light).attributes["effect"] is None
+
+    await hass.services.async_call("light", "turn_on", {"entity_id": light, "effect": "All on"}, blocking=True)
+    await hass.async_block_till_done()
+    assert _commands(setup) == [(LIGHTSCENE_ALL_ON["uuidAction"], "4")]

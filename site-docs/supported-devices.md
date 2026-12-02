@@ -106,7 +106,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `Remote` | `remote` | 🟡 Partial | Modes are activities, buttons go through `remote.send_command`. Commands not verified on hardware. |
 | `SteakThermo` | `sensor`, `binary_sensor`, `number`, `switch`, `button`, `select` | 🟡 Partial | Commands not verified on hardware. |
 | `LightController` (V1) | `light`, `button` | 🟡 Partial | Scenes are light effects; includes its sub-controls (also the old `ColorPicker`). Commands not verified on hardware. |
-| `LightsceneRGB` | `light` | 🟡 Partial | Scenes are light effects; the color is read-only. |
+| `LightsceneRGB` | `light` | 🟡 Partial | Scenes are light effects; a plain turn-on restores the last scene; the color is read-only. |
 
 !!! tip "Unsupported control?"
     You can still send commands to any control with the websocket direct command service. See [Advanced usage](advanced.md).

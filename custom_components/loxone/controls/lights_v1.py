@@ -136,8 +136,18 @@ class SceneLight(ControlEntity, LightEntity):
 
     async def async_turn_on(self, **kwargs: Any) -> None:
         effect = kwargs.get(ATTR_EFFECT)
+        if effect is None:
+            self.send(self._plain_on_command())
+            return
         number = next((n for n, name in self._scenes.items() if name == effect), None)
-        self.send(str(number) if number is not None else "on")
+        if number is None:
+            _LOGGER.warning("Ignoring unknown effect %r for %s", effect, self.entity_id)
+            return
+        self.send(str(number))
+
+    def _plain_on_command(self) -> str:
+        """Command for turn_on without an effect."""
+        return "on"
 
     async def async_turn_off(self, **kwargs: Any) -> None:
         self.send("off")
@@ -169,33 +179,48 @@ class LightsceneRGBLight(SceneLight):
     colour can only be learned into a scene, not set directly (the block
     rejects ``hsv(...)``), so the light stays on/off with scene effects.
     ``on`` ("all on") is offered as its own effect, since its active scene
-    is not part of the scene list.
+    is not part of the scene list, unless a user scene has that name. A plain turn-on restores the last active
+    scene of the list, since ``on`` switches the block to full white.
     """
 
     def __init__(self, control: dict) -> None:
         super().__init__(control, watch=("activeScene", "color"))
         self._scenes = parse_rgb_scene_list(self.details.get("sceneList"))
         self._color: str | None = None
+        self._last_scene: int | None = None
+
+    @property
+    def _offers_all_on(self) -> bool:
+        """False when a user scene is named like the "all on" effect; the scene wins."""
+        return ALL_ON_EFFECT not in self._scenes.values()
 
     @property
     def effect_list(self) -> list[str]:
-        return [*self._scenes.values(), ALL_ON_EFFECT]
+        scenes = list(self._scenes.values())
+        return [*scenes, ALL_ON_EFFECT] if self._offers_all_on else scenes
 
     @property
     def effect(self) -> str | None:
         if not self._active:
             return None
-        return self._scenes.get(self._active, ALL_ON_EFFECT)
+        if self._active in self._scenes:
+            return self._scenes[self._active]
+        return ALL_ON_EFFECT if self._offers_all_on else None
 
     async def async_turn_on(self, **kwargs: Any) -> None:
-        if kwargs.get(ATTR_EFFECT) == ALL_ON_EFFECT:
+        if kwargs.get(ATTR_EFFECT) == ALL_ON_EFFECT and self._offers_all_on:
             self.send("on")
             return
         await super().async_turn_on(**kwargs)
 
+    def _plain_on_command(self) -> str:
+        return str(self._last_scene) if self._last_scene in self._scenes else "on"
+
     def _handle_states(self, changes: dict[str, Any]) -> None:
         if "activeScene" in changes:
             self._active = to_int(changes["activeScene"])
+            if self._active and self._active in self._scenes:
+                self._last_scene = self._active
         if "color" in changes:
             self._color = changes["color"] if isinstance(changes["color"], str) else None
 
@@ -206,7 +231,9 @@ class LightsceneRGBLight(SceneLight):
         if parsed and parsed[0] == "hsv":
             hue, saturation, value = parsed[1]
             attributes["scene_hs_color"] = (hue, saturation)
-            attributes["scene_rgb_color"] = hsv_to_rgb(hue, saturation, value)
+            rgb = hsv_to_rgb(hue, saturation, value)
+            attributes["scene_rgb_color"] = rgb
+            attributes["scene_rgb_hex"] = "#{:02x}{:02x}{:02x}".format(*rgb)
         return attributes
 
 
